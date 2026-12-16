@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#091423">
+  <link rel="icon" href="./index.icon.png">
+  <title>万物初醒：破晓</title>
+  <style>
+    * { box-sizing: border-box }
+    html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#091423; color:#fff9ec; font-family:system-ui,sans-serif }
+    canvas { display:block; outline:none; width:100%; height:100%; touch-action:none }
+    #cover { position:fixed; inset:0; background:linear-gradient(90deg,#050e18aa,transparent 70%),url("./dawn.png") center/cover; display:grid; align-items:center; padding-left:8.4vw }
+    h1 { font-family:"Songti SC","STSong","SimSun",serif; font-weight:600; margin:0; font-size:clamp(2.5rem,6.1vw,7rem); letter-spacing:.045em }
+    h2 { font-family:"Songti SC","STSong","SimSun",serif; font-weight:500; letter-spacing:.42em; font-size:clamp(1.2rem,2.1vw,2.5rem); color:#ff986d; margin:1vh 0 7vh }
+    #bar { width:min(26rem,78vw); height:3px; background:#ffffff33; margin:16px 0 }
+    #fill { background:#ffa478; width:0%; height:100%; transition:width .3s }
+    #label { font-size:1rem; color:#e7ebf0; text-shadow:0 1px 4px #000 }
+    button { cursor:pointer; border:0; border-radius:3px; padding:.8rem 2rem; color:#0b1727; background:#ff986d; font-size:1rem }
+    @media (max-width:700px){#cover { background-position:40% center }}
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="万物初醒：破晓 3D 游戏" oncontextmenu="event.preventDefault()">请使用支持 WebGL 2 的桌面浏览器。</canvas>
+  <main id="cover">
+    <section>
+      <h1>万物初醒</h1>
+      <h2>破晓</h2>
+      <div id="label" role="status">正在载入临川市…</div>
+      <div id="bar"><div id="fill"></div></div>
+      <button id="retry" hidden>重新载入</button>
+    </section>
+  </main>
+  <script src="files.js"></script>
+  <script src="index.js"></script>
+  <script src="launch.js"></script>
+</body>
+</html>
