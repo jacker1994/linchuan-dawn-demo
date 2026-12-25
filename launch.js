@@ -13,18 +13,27 @@ function failure(error) {
 }
 
 // Load each part from the same site and restore Godot's expected byte stream.
+async function downloadPart(part) {
+  for (let i=0; i<3; i++) {
+    try {
+      const res = await fetch(part, {cache:i ? "reload" : "default"});
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await new Response(res.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    } catch (error) {
+      if (i === 2) throw new Error("游戏资源载入失败，请检查网络后重试。");
+      await new Promise(resolve => setTimeout(resolve, (i+1) * 750));
+    }
+  }
+}
 async function loadGameStream(path) {
   const spec = gameFiles[path];
   if (!spec) return fetch(path);
   const slices = await Promise.all(spec.parts.map(async part => {
-    const res = await fetch(part);
-    if (!res.ok) throw new Error("游戏资源载入失败，请检查网络后重试。");
-    const data = res.body.pipeThrough(new DecompressionStream("gzip"));
-    const unpacked = await new Response(data).arrayBuffer();
+    const unpacked = await downloadPart(part);
     loaded += unpacked.byteLength;
     const percent = Math.min(100, Math.round(loaded / total * 100));
     bar.style.width = percent + "%";
-    label.textContent = percent === 100 ? "正在准备街区与光影…" : "正在载入临川市　" + percent + "%";
+    label.textContent = percent === 100 ? "正在准备街区与光影，首次进入可能需要一两分钟…" : "正在载入临川市　" + percent + "%";
     return unpacked;
   }));
   const blob = new Blob(slices, {type:path.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"});
