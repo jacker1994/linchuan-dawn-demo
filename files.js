@@ -12,13 +12,13 @@ const gameFiles = {
     ]
   },
   "index.pck": {
-    "size": 29136720,
+    "size": 29177008,
     "parts": [
-      "1a1e3ac5a73233.bin",
-      "0603a780afa0f1.bin",
-      "f4e22d966e2b3f.bin",
-      "a94cf6adddcc55.bin",
-      "059dac14f0dbda.bin"
+      "4be81ef2d978f0.bin",
+      "81d0529f2ca788.bin",
+      "c30e208b3f8912.bin",
+      "e93920f28f7748.bin",
+      "ca479a3b529af5.bin"
     ]
   }
 };
